@@ -1,6 +1,7 @@
-import React from 'react'
+import React from 'react';
 
 function ProductContainer({image, name, rating, priceCents}) {
+  
   return (
     <>
       <div className="product-container">
