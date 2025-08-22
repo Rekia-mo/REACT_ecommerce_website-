@@ -1,4 +1,5 @@
 import React from 'react';
+import { formatMoney } from '../utils/money';
 
 function ProductContainer({image, name, rating, priceCents}) {
   
@@ -23,7 +24,7 @@ function ProductContainer({image, name, rating, priceCents}) {
         </div>
 
         <div className="product-price">
-          ${(priceCents / 100).toFixed(2)}
+          {formatMoney(priceCents)}
         </div>
 
         <div className="product-quantity-container">

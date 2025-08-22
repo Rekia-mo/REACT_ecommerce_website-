@@ -1,4 +1,5 @@
 import React from 'react'
+import { formatMoney } from '../utils/money.js'
 
 function CartProducts({quantity, deliveryOptionId,product }) {
   return (
@@ -10,18 +11,20 @@ function CartProducts({quantity, deliveryOptionId,product }) {
 
         <div className="cart-item-details-grid">
           <img className="product-image"
-            src="images/products/athletic-cotton-socks-6-pairs.jpg" />
+            src={product.image} />
 
           <div className="cart-item-details">
             <div className="product-name">
-              Black and Gray Athletic Cotton Socks - 6 Pairs
+              {product.name}
             </div>
             <div className="product-price">
-              $10.90
+              {formatMoney(product.priceCents)}
             </div>
             <div className="product-quantity">
               <span>
-                Quantity: <span className="quantity-label">2</span>
+                Quantity: <span className="quantity-label">
+                  {quantity}
+                </span>
               </span>
               <span className="update-quantity-link link-primary">
                 Update
