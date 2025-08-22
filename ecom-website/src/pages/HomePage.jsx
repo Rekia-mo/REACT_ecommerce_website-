@@ -5,22 +5,14 @@ import ProductContainer from '../components/ProductContainer';
 import axios from 'axios';
 import { useEffect, useState } from 'react';
 
-function HomePage() {
+function HomePage({Cart}) {
   const [products, setProducts] = useState([]);
-  const [Cart, setCart] = useState([]);
 
   useEffect(() => {
     axios.get('/api/products')
       .then((response) => {
         setProducts(response.data);
     });
-
-    axios.get('/api/cart-items')
-      .then((respons) => {
-        setCart(respons.data);
-      }
-    );
-
   }, []);
 
   return (
