@@ -6,6 +6,14 @@ import { useEffect, useState } from 'react';
 import CartProducts from '../components/CartProducts';
 
 function CheckoutPage({Cart}) {
+  const [deliveryOptions, setDeliveryOptions] = useState([]);
+
+  useEffect(()=>{
+    axios.get('/api/delivery-options?expand=estimatedDeliveryTime')
+      .then((response) => {
+        setDeliveryOptions(response.data);
+    });
+  },[])
 
   return (
     <>
@@ -40,7 +48,8 @@ function CheckoutPage({Cart}) {
               Cart.map((cartItem, _) => (
                 <CartProducts 
                 key={cartItem.id}
-                {...cartItem}/>
+                {...cartItem}
+                deliveryOptions={deliveryOptions}/>
               ))
             }
             
