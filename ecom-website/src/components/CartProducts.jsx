@@ -70,6 +70,8 @@ function CartProducts({ quantity, deliveryOptionId, product, deliveryOptions }) 
                       // }}
 
                       checked={option.id === deliveryOptionId}
+
+                      readOnly
                       className="delivery-option-input"
                       name={`delivery-option-${product.id}`} />
                     <div>
