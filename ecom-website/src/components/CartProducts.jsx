@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Fragment } from 'react';
 import { useState } from 'react';
 import { formatMoney } from '../utils/money.js'
 import dayjs from 'dayjs';
@@ -10,7 +10,7 @@ function CartProducts({ quantity, deliveryOptionId, product, deliveryOptions }) 
   //THE FIRST TRUE WILL BE selectedDeliveryOption
   const selectedDeliveryOption = deliveryOptions.find((deliveryOption) => (
     deliveryOption.id === deliveryOptionId
-  ))
+  ));
 
   // const [deliveryDay, setDeliveryDay] = useState(selectedDeliveryOption.estimatedDeliveryTimeMs)
 
@@ -56,8 +56,8 @@ function CartProducts({ quantity, deliveryOptionId, product, deliveryOptions }) 
             </div>
             {
               deliveryOptions.map((option, _) => (
-                <>
-                  <div key={option.id} className="delivery-option">
+                <Fragment key={option.id}>
+                  <div className="delivery-option">
                     <input type="radio"
 
                       // onChange={() => {
@@ -85,7 +85,7 @@ function CartProducts({ quantity, deliveryOptionId, product, deliveryOptions }) 
                       </div>
                     </div>
                   </div>
-                </>
+                </Fragment>
               ))
             }
 

@@ -9,10 +9,12 @@ function HomePage({Cart}) {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
-    axios.get('/api/products')
-      .then((response) => {
-        setProducts(response.data);
-    });
+    const getHomeData = async () => {
+      const res = await axios.get('/api/products')
+      setProducts(res.data);
+
+    }
+    getHomeData();
   }, []);
 
   return (
