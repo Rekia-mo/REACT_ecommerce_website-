@@ -6,28 +6,34 @@ import { useEffect, useState } from 'react';
 import CartProducts from '../components/CartProducts';
 import { formatMoney } from '../utils/money.js'
 
-function CheckoutPage({ Cart }) {
+function CheckoutPage({ Cart, loadCart }) {
   const [deliveryOptions, setDeliveryOptions] = useState([]);
 
   const [paymentSummary, setPaymentSummary] = useState(null);
 
+  const getDeliveryOptions = async () => {
+    const res = await axios.get('/api/delivery-options?expand=estimatedDeliveryTime');
+    setDeliveryOptions(res.data);
 
+  }
+
+  const loadPaymentSummary = async () => {
+    const res = await axios.get('/api/payment-summary');
+    setPaymentSummary(res.data);
+
+  }
+
+  
   useEffect(() => {
-    const getDeliveryOptions = async () => {
-      const res = await axios.get('/api/delivery-options?expand=estimatedDeliveryTime');
-      setDeliveryOptions(res.data);
-
-    }
     getDeliveryOptions();
 
-    const getPaymentSummary = async () => {
-      const res = await axios.get('/api/payment-summary');
-      setPaymentSummary(res.data);
-
-    }
-    getPaymentSummary();
-
   }, [])
+
+  useEffect(() => {
+    getDeliveryOptions();
+
+    loadPaymentSummary();
+  }, [Cart])
 
   return (
     <>
@@ -63,7 +69,9 @@ function CheckoutPage({ Cart }) {
                 <CartProducts
                   key={cartItem.id}
                   {...cartItem}
-                  deliveryOptions={deliveryOptions} />
+                  deliveryOptions={deliveryOptions}
+                  loadCart={loadCart} 
+                 />
               ))
             }
 

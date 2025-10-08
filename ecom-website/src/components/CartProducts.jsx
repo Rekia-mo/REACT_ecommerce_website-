@@ -2,23 +2,20 @@ import React, { Fragment } from 'react';
 import { useState } from 'react';
 import { formatMoney } from '../utils/money.js'
 import dayjs from 'dayjs';
+import axios from 'axios';
 
-function CartProducts({ quantity, deliveryOptionId, product, deliveryOptions }) {
-
-  // const [deliveryOptionIdd,setDeliveryOptionIdd] = useState(deliveryOptionId);
+function CartProducts({ quantity, deliveryOptionId, product, deliveryOptions, loadCart }) {
 
   //THE FIRST TRUE WILL BE selectedDeliveryOption
   const selectedDeliveryOption = deliveryOptions.find((deliveryOption) => (
     deliveryOption.id === deliveryOptionId
   ));
 
-  // const [deliveryDay, setDeliveryDay] = useState(selectedDeliveryOption.estimatedDeliveryTimeMs)
-
   return (
     <>
       <div className="cart-item-container">
 
-        {selectedDeliveryOption&&(<div className="delivery-date">
+        {selectedDeliveryOption && (<div className="delivery-date">
           Delivery date: {dayjs(selectedDeliveryOption.estimatedDeliveryTimeMs).format('dddd, MMMM, D')}
         </div>)}
 
@@ -55,38 +52,45 @@ function CartProducts({ quantity, deliveryOptionId, product, deliveryOptions }) 
               Choose a delivery option:
             </div>
             {
-              deliveryOptions.map((option, _) => (
-                <Fragment key={option.id}>
-                  <div className="delivery-option">
-                    <input type="radio"
+              deliveryOptions.map((option, _) => {
 
-                      // onChange={() => {
-                      //   setDeliveryDay(option.estimatedDeliveryTimeMs);
+                const updateDeliveryOption = async () => {
+                  await axios.put(`/api/cart-items/${product.id}`,
+                    {
+                      quantity,
+                      deliveryOptionId: option.id
+                    }
+                  )
+                  await loadCart();
+                }
+                return (
+                  <Fragment key={option.id}>
+                    <div className="delivery-option"
+                      onClick={updateDeliveryOption }>
 
-                      //   axios.put(`/api/cart-items/:${product.id}`)
-                      //     .then((response) => {
-                      //       setDeliveryOptionIdd(response.data.deliveryOptionId);
-                      //     });
-                      // }}
+                      <input type="radio"
 
-                      checked={option.id === deliveryOptionId}
+                        onChange={() => {}}
 
-                      readOnly
-                      className="delivery-option-input"
-                      name={`delivery-option-${product.id}`} />
-                    <div>
-                      <div className="delivery-option-date">
-                        {dayjs(option.estimatedDeliveryTimeMs).format('dddd, MMMM, D')}
-                      </div>
-                      <div className="delivery-option-price">
-                        {(option.priceCents == 0) ?
-                          'Free Shepping'
-                          : `${formatMoney(option.priceCents)} - Shipping`}
+                        checked={option.id === deliveryOptionId}
+
+                        className="delivery-option-input"
+                        name={`delivery-option-${product.id}`} />
+                      <div>
+                        <div className="delivery-option-date">
+                          {dayjs(option.estimatedDeliveryTimeMs).format('dddd, MMMM, D')}
+                        </div>
+                        <div className="delivery-option-price">
+                          {(option.priceCents == 0) ?
+                            'Free Shepping'
+                            : `${formatMoney(option.priceCents)} - Shipping`}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </Fragment>
-              ))
+                  </Fragment>
+                )
+
+              })
             }
 
           </div>
