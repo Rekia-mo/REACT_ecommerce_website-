@@ -18,9 +18,9 @@ function CartProducts({ quantity, deliveryOptionId, product, deliveryOptions }) 
     <>
       <div className="cart-item-container">
 
-        <div className="delivery-date">
+        {selectedDeliveryOption&&(<div className="delivery-date">
           Delivery date: {dayjs(selectedDeliveryOption.estimatedDeliveryTimeMs).format('dddd, MMMM, D')}
-        </div>
+        </div>)}
 
         <div className="cart-item-details-grid">
           <img className="product-image"

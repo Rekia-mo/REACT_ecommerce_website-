@@ -5,7 +5,7 @@ import ProductContainer from '../components/ProductContainer';
 import axios from 'axios';
 import { useEffect, useState } from 'react';
 
-function HomePage({Cart}) {
+function HomePage({Cart, loadCart}) {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
@@ -29,6 +29,7 @@ function HomePage({Cart}) {
               <ProductContainer
                 key={product.id}
                 {...product}
+                loadCart={loadCart}
               />
             ))
           }

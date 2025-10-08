@@ -1,8 +1,24 @@
 import React from 'react';
 import { formatMoney } from '../utils/money';
+import axios from 'axios';
+import { useState } from 'react';
 
-function ProductContainer({image, name, rating, priceCents}) {
-  
+function ProductContainer({ id, image, name, rating, priceCents, loadCart }) {
+  const [quantity, setQuantity] = useState(1);
+
+  const addToCart = async () => {
+    await axios.post('/api/cart-items', {
+      productId: id,
+      quantity
+    });
+
+    await loadCart();
+  }
+
+  const qntChange = (e) => {
+    setQuantity(+e.target.value);
+  }
+
   return (
     <>
       <div className="product-container">
@@ -28,7 +44,8 @@ function ProductContainer({image, name, rating, priceCents}) {
         </div>
 
         <div className="product-quantity-container">
-          <select>
+          <select value={quantity}
+            onChange={qntChange}>
             <option value="1">1</option>
             <option value="2">2</option>
             <option value="3">3</option>
@@ -49,7 +66,8 @@ function ProductContainer({image, name, rating, priceCents}) {
           Added
         </div>
 
-        <button className="add-to-cart-button button-primary">
+        <button className="add-to-cart-button button-primary"
+          onClick={addToCart}>
           Add to Cart
         </button>
       </div>
