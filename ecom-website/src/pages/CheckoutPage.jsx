@@ -4,9 +4,13 @@ import './CheckoutPage.css'
 import axios from 'axios';
 import { useEffect, useState } from 'react';
 import CartProducts from '../components/CartProducts';
-import { formatMoney } from '../utils/money.js'
+import { formatMoney } from '../utils/money.js';
+import { useNavigate } from 'react-router';
+
 
 function CheckoutPage({ Cart, loadCart }) {
+  const navigate = useNavigate();
+
   const [deliveryOptions, setDeliveryOptions] = useState([]);
 
   const [paymentSummary, setPaymentSummary] = useState(null);
@@ -23,6 +27,11 @@ function CheckoutPage({ Cart, loadCart }) {
 
   }
 
+  const placeOrder = async () => {
+    await axios.post('/api/orders');
+    await loadCart();
+    navigate('/orders');
+  }
   
   useEffect(() => {
     getDeliveryOptions();
@@ -108,7 +117,7 @@ function CheckoutPage({ Cart, loadCart }) {
               <div className="payment-summary-money">{formatMoney(paymentSummary?.totalCostCents)}</div>
             </div>
 
-            <button className="place-order-button button-primary">
+            <button className="place-order-button button-primary" onClick={placeOrder}>
               Place your order
             </button>
           </div>
