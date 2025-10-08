@@ -1,5 +1,4 @@
 import React, { Fragment } from 'react';
-import { useState } from 'react';
 import { formatMoney } from '../utils/money.js'
 import dayjs from 'dayjs';
 import axios from 'axios';
@@ -10,6 +9,20 @@ function CartProducts({ quantity, deliveryOptionId, product, deliveryOptions, lo
   const selectedDeliveryOption = deliveryOptions.find((deliveryOption) => (
     deliveryOption.id === deliveryOptionId
   ));
+
+  const deleteProduct = async () => {
+    await axios.delete(`/api/cart-items/${product.id}`);
+    await loadCart();
+  }
+
+  const updateCart = async (optionId) => {
+    await axios.put(`/api/cart-items/${product.id}`,
+      {
+        quantity,
+        deliveryOptionId: optionId
+      }
+    );
+  }
 
   return (
     <>
@@ -41,7 +54,8 @@ function CartProducts({ quantity, deliveryOptionId, product, deliveryOptions, lo
               <span className="update-quantity-link link-primary">
                 Update
               </span>
-              <span className="delete-quantity-link link-primary">
+              <span className="delete-quantity-link link-primary"
+                onClick={deleteProduct}>
                 Delete
               </span>
             </div>
@@ -54,23 +68,21 @@ function CartProducts({ quantity, deliveryOptionId, product, deliveryOptions, lo
             {
               deliveryOptions.map((option, _) => {
 
-                const updateDeliveryOption = async () => {
-                  await axios.put(`/api/cart-items/${product.id}`,
-                    {
-                      quantity,
-                      deliveryOptionId: option.id
-                    }
-                  )
+                const updateOption = async (optionId) => {
+                  await updateCart(optionId);
                   await loadCart();
                 }
+
                 return (
                   <Fragment key={option.id}>
                     <div className="delivery-option"
-                      onClick={updateDeliveryOption }>
+                      onClick={() => {
+                        updateOption(option.id);
+                      }}>
 
                       <input type="radio"
 
-                        onChange={() => {}}
+                        onChange={() => { }}
 
                         checked={option.id === deliveryOptionId}
 
