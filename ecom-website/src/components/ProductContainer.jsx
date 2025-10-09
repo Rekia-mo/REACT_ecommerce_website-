@@ -69,6 +69,7 @@ function ProductContainer({ id, image, name, rating, priceCents, loadCart }) {
         </div>
 
         <button className="add-to-cart-button button-primary"
+          data-testid='add-to-cart-button'
           onClick={addToCart}>
           Add to Cart
         </button>
