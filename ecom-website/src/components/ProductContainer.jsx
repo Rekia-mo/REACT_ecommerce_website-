@@ -24,6 +24,7 @@ function ProductContainer({ id, image, name, rating, priceCents, loadCart }) {
       <div className="product-container">
         <div className="product-image-container">
           <img className="product-image"
+            data-testid='product-image'
             src={image} />
         </div>
 
@@ -33,6 +34,7 @@ function ProductContainer({ id, image, name, rating, priceCents, loadCart }) {
 
         <div className="product-rating-container">
           <img className="product-rating-stars"
+            data-testid='product-rating-stars'
             src={`images/ratings/rating-${rating.stars * 10}.png`} />
           <div className="product-rating-count link-primary">
             {rating.count}
@@ -75,4 +77,4 @@ function ProductContainer({ id, image, name, rating, priceCents, loadCart }) {
   )
 }
 
-export default ProductContainer
+export default ProductContainer;
