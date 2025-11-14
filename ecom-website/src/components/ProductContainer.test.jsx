@@ -7,22 +7,21 @@ import axios from 'axios';
 vi.mock('axios')
 
 describe('ProductContainer', () => {
+  const product = {
+    id: "8c9c52b5-5a19-4bcb-a5d1-158a74287c53",
+    image: "images/products/3-piece-cooking-set.jpg",
+    name: "3 Piece Non-Stick, Black Cooking Pot Set",
+    rating: {
+      stars: 4.5,
+      count: 175
+    },
+    priceCents: 3499,
+    keywords: ["kitchen", "cookware"]
+  };
+
+  const loadCart = vi.fn();
+
   it('displayse the prod det correctly', () => {
-
-    const product = {
-      id: "8c9c52b5-5a19-4bcb-a5d1-158a74287c53",
-      image: "images/products/3-piece-cooking-set.jpg",
-      name: "3 Piece Non-Stick, Black Cooking Pot Set",
-      rating: {
-        stars: 4.5,
-        count: 175
-      },
-      priceCents: 3499,
-      keywords: ["kitchen", "cookware"]
-    };
-
-    const loadCart = vi.fn();
-
     render(<ProductContainer
       id={product.id}
       image={product.image}
@@ -52,23 +51,8 @@ describe('ProductContainer', () => {
     ).toBeInTheDocument();
 
   });
-  
+
   it('add a product to the cart ', async () => {
-
-    const product = {
-      id: "8c9c52b5-5a19-4bcb-a5d1-158a74287c53",
-      image: "images/products/3-piece-cooking-set.jpg",
-      name: "3 Piece Non-Stick, Black Cooking Pot Set",
-      rating: {
-        stars: 4.5,
-        count: 175
-      },
-      priceCents: 3499,
-      keywords: ["kitchen", "cookware"]
-    };
-
-
-    const loadCart = vi.fn();
 
     render(<ProductContainer
       id={product.id}
